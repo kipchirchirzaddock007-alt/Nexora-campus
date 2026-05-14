@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nexora-campus-backend
+    env: node
+    branch: main
+    plan: free
+    root: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
